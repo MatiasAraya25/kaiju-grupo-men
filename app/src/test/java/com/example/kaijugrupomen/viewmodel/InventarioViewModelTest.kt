@@ -56,6 +56,7 @@ class InventarioViewModelTest {
         coVerify(exactly = 0) { repositorio.registrarMovimiento(any(), any()) }
     }
 
+
     @Test
     fun ajusteSinMotivo_seRechaza() {
         viewModel.seleccionarProductoMovimiento("K-001")
