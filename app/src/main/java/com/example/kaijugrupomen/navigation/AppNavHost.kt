@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
@@ -27,6 +28,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.kaijugrupomen.data.remote.BackendClient
 import com.example.kaijugrupomen.data.remote.PokeApiClient
 import com.example.kaijugrupomen.model.Producto
+import com.example.kaijugrupomen.repository.GestionUsuariosRepository
 import com.example.kaijugrupomen.repository.PokemonRepository
 import com.example.kaijugrupomen.repository.UsuarioRepository
 import com.example.kaijugrupomen.model.Rol
@@ -35,9 +37,11 @@ import com.example.kaijugrupomen.ui.screen.PantallaCatalogo
 import com.example.kaijugrupomen.ui.screen.PantallaDetalleProducto
 import com.example.kaijugrupomen.ui.screen.PantallaEscanerQR
 import com.example.kaijugrupomen.ui.screen.PantallaFormularioProducto
+import com.example.kaijugrupomen.ui.screen.PantallaFormularioUsuario
 import com.example.kaijugrupomen.ui.screen.PantallaLogin
 import com.example.kaijugrupomen.ui.screen.PantallaMovimiento
 import com.example.kaijugrupomen.ui.screen.PantallaPokedex
+import com.example.kaijugrupomen.ui.screen.PantallaUsuarios
 import com.example.kaijugrupomen.ui.theme.KaijuBlanco
 import com.example.kaijugrupomen.ui.theme.KaijuGrisTexto
 import com.example.kaijugrupomen.ui.theme.KaijuMorado
@@ -46,6 +50,7 @@ import com.example.kaijugrupomen.viewmodel.InventarioViewModel
 import com.example.kaijugrupomen.viewmodel.InventarioViewModelFactory
 import com.example.kaijugrupomen.viewmodel.PokedexViewModel
 import com.example.kaijugrupomen.viewmodel.SesionViewModel
+import com.example.kaijugrupomen.viewmodel.UsuariosViewModel
 
 @Composable
 fun AppNavHost(
@@ -54,7 +59,10 @@ fun AppNavHost(
     }),
     inventarioViewModel: InventarioViewModel = viewModel(
         factory = InventarioViewModelFactory(LocalContext.current)
-    )
+    ),
+    usuariosViewModel: UsuariosViewModel = viewModel(factory = viewModelFactory {
+        initializer { UsuariosViewModel(GestionUsuariosRepository(BackendClient.api)) }
+    })
 ) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -64,7 +72,7 @@ fun AppNavHost(
     val esAdministrador = usuarioActivo?.rol == Rol.ADMINISTRADOR
     val veAlertas = usuarioActivo?.rol == Rol.ADMINISTRADOR || usuarioActivo?.rol == Rol.ENCARGADO_INVENTARIO
 
-    val rutasConMenu = listOf(Rutas.Catalogo.ruta, Rutas.Movimiento.ruta, Rutas.Alertas.ruta)
+    val rutasConMenu = listOf(Rutas.Catalogo.ruta, Rutas.Movimiento.ruta, Rutas.Alertas.ruta, Rutas.Usuarios.ruta)
 
     val abrirDetalle: (Producto) -> Unit = { producto ->
         inventarioViewModel.seleccionarProducto(producto.codigo)
@@ -104,6 +112,18 @@ fun AppNavHost(
                             onClick = { navController.navigate(Rutas.Alertas.ruta) { launchSingleTop = true } },
                             icon = { Icon(Icons.Filled.Warning, contentDescription = null) },
                             label = { Text("Alertas") },
+                            colors = coloresMenu
+                        )
+                    }
+                    if (esAdministrador) {
+                        NavigationBarItem(
+                            selected = rutaActual == Rutas.Usuarios.ruta,
+                            onClick = {
+                                usuariosViewModel.cargarUsuarios()
+                                navController.navigate(Rutas.Usuarios.ruta) { launchSingleTop = true }
+                            },
+                            icon = { Icon(Icons.Filled.Person, contentDescription = null) },
+                            label = { Text("Usuarios") },
                             colors = coloresMenu
                         )
                     }
@@ -185,6 +205,27 @@ fun AppNavHost(
                 PantallaAlertas(
                     viewModel = inventarioViewModel,
                     onProductoClick = abrirDetalle
+                )
+            }
+            composable(Rutas.Usuarios.ruta) {
+                PantallaUsuarios(
+                    viewModel = usuariosViewModel,
+                    idUsuarioActivo = usuarioActivo?.id,
+                    onNuevo = {
+                        usuariosViewModel.nuevoUsuario()
+                        navController.navigate(Rutas.FormularioUsuario.ruta)
+                    },
+                    onEditar = { usuario ->
+                        usuariosViewModel.prepararEdicion(usuario)
+                        navController.navigate(Rutas.FormularioUsuario.ruta)
+                    }
+                )
+            }
+            composable(Rutas.FormularioUsuario.ruta) {
+                PantallaFormularioUsuario(
+                    viewModel = usuariosViewModel,
+                    onVolver = { navController.popBackStack() },
+                    onGuardado = { navController.popBackStack() }
                 )
             }
             composable(Rutas.Pokedex.ruta) {

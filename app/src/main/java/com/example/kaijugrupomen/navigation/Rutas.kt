@@ -9,4 +9,6 @@ sealed class Rutas(val ruta: String) {
     object Movimiento : Rutas("movimiento")
     object Alertas : Rutas("alertas")
     object Pokedex : Rutas("pokedex")
+    object Usuarios : Rutas("usuarios")
+    object FormularioUsuario : Rutas("formulario_usuario")
 }

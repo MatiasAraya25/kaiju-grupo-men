@@ -6,7 +6,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
 object BackendClient {
-    private const val URL_BASE = "http://52.55.52.12:8081/"
+    private const val URL_BASE = "http://18.206.221.65:8081/"
 
     var token: String? = null
 
