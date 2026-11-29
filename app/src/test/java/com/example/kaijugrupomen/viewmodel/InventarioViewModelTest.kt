@@ -1,3 +1,4 @@
+
 package com.example.kaijugrupomen.viewmodel
 
 import com.example.kaijugrupomen.model.Producto
@@ -26,15 +27,38 @@ class InventarioViewModelTest {
     private val repositorio = mockk<InventarioRepository>(relaxed = true)
     private lateinit var viewModel: InventarioViewModel
 
-    private val polera = Producto("K-001", "Polera Samurái", "", "Anime", "Polera", 15990, 3, 5)
-    private val vendedor = Usuario(2L, "Vendedor", "vendedor@kaiju.cl", Rol.VENDEDOR)
-    private val admin = Usuario(1L, "Admin", "admin@kaiju.cl", Rol.ADMINISTRADOR)
+    private val polera = Producto(
+        "K-001",
+        "Polera Samurái",
+        "",
+        "Anime",
+        "Polera",
+        15990,
+        3,
+        5
+    )
+
+    private val vendedor = Usuario(
+        2L,
+        "Vendedor",
+        "vendedor@kaiju.cl",
+        Rol.VENDEDOR
+    )
+
+    private val admin = Usuario(
+        1L,
+        "Admin",
+        "admin@kaiju.cl",
+        Rol.ADMINISTRADOR
+    )
 
     @Before
     fun preparar() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
+
         every { repositorio.productos } returns flowOf(listOf(polera))
         every { repositorio.movimientos } returns flowOf(emptyList())
+
         viewModel = InventarioViewModel(repositorio)
     }
 
@@ -52,10 +76,16 @@ class InventarioViewModelTest {
         val registrado = viewModel.registrarMovimiento(vendedor)
 
         assertFalse(registrado)
-        assertEquals("No puedes sacar más de 3 unidades", viewModel.estadoMovimiento.value.errores.errorCantidad)
-        coVerify(exactly = 0) { repositorio.registrarMovimiento(any(), any()) }
-    }
 
+        assertEquals(
+            "No puedes sacar más de 3 unidades",
+            viewModel.estadoMovimiento.value.errores.errorCantidad
+        )
+
+        coVerify(exactly = 0) {
+            repositorio.registrarMovimiento(any(), any())
+        }
+    }
 
     @Test
     fun ajusteSinMotivo_seRechaza() {
@@ -66,7 +96,14 @@ class InventarioViewModelTest {
         val registrado = viewModel.registrarMovimiento(admin)
 
         assertFalse(registrado)
-        assertEquals("El motivo es obligatorio en un ajuste", viewModel.estadoMovimiento.value.errores.errorMotivo)
-        coVerify(exactly = 0) { repositorio.registrarMovimiento(any(), any()) }
+
+        assertEquals(
+            "El motivo es obligatorio en un ajuste",
+            viewModel.estadoMovimiento.value.errores.errorMotivo
+        )
+
+        coVerify(exactly = 0) {
+            repositorio.registrarMovimiento(any(), any())
+        }
     }
 }
