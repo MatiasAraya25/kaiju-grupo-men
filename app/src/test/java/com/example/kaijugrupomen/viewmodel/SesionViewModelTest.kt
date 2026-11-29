@@ -22,6 +22,7 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class SesionViewModelTest {
 
+
     private val repositorio = mockk<UsuarioRepository>(relaxed = true)
     private lateinit var viewModel: SesionViewModel
 
