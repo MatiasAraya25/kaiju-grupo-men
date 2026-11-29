@@ -24,9 +24,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.kaijugrupomen.data.remote.BackendClient
 import com.example.kaijugrupomen.data.remote.PokeApiClient
 import com.example.kaijugrupomen.model.Producto
 import com.example.kaijugrupomen.repository.PokemonRepository
+import com.example.kaijugrupomen.repository.UsuarioRepository
 import com.example.kaijugrupomen.model.Rol
 import com.example.kaijugrupomen.ui.screen.PantallaAlertas
 import com.example.kaijugrupomen.ui.screen.PantallaCatalogo
@@ -47,7 +49,9 @@ import com.example.kaijugrupomen.viewmodel.SesionViewModel
 
 @Composable
 fun AppNavHost(
-    sesionViewModel: SesionViewModel = viewModel(),
+    sesionViewModel: SesionViewModel = viewModel(factory = viewModelFactory {
+        initializer { SesionViewModel(UsuarioRepository(BackendClient.api)) }
+    }),
     inventarioViewModel: InventarioViewModel = viewModel(
         factory = InventarioViewModelFactory(LocalContext.current)
     )
