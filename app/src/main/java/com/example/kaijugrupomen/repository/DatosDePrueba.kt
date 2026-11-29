@@ -2,17 +2,9 @@ package com.example.kaijugrupomen.repository
 
 import com.example.kaijugrupomen.model.Movimiento
 import com.example.kaijugrupomen.model.Producto
-import com.example.kaijugrupomen.model.Rol
 import com.example.kaijugrupomen.model.TipoMovimiento
-import com.example.kaijugrupomen.model.Usuario
 
 object DatosDePrueba {
-
-    val usuarios = listOf(
-        Usuario(1, "Matias", Rol.ADMINISTRADOR),
-        Usuario(2, "Esteban", Rol.VENDEDOR),
-        Usuario(3, "Natanael", Rol.ENCARGADO_INVENTARIO)
-    )
 
     val productos = listOf(
         Producto(
