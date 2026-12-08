@@ -1,6 +1,7 @@
 package com.example.kaijugrupomen.model
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 enum class TipoMovimiento(val etiqueta: String) {
@@ -10,7 +11,15 @@ enum class TipoMovimiento(val etiqueta: String) {
     AJUSTE("Ajuste")
 }
 
-@Entity(tableName = "movimientos")
+@Entity(
+    tableName = "movimientos",
+    indices = [
+        Index(
+            name = "index_movimientos_codigoProducto_fecha",
+            value = ["codigoProducto", "fecha"]
+        )
+    ]
+)
 data class Movimiento(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val codigoProducto: String,
