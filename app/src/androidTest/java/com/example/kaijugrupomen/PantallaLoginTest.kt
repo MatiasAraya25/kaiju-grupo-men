@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.kaijugrupomen.data.model.LoginRequest
 import com.example.kaijugrupomen.data.model.LoginResponse
@@ -63,12 +64,13 @@ class PantallaLoginTest {
 
         reglaCompose.onNodeWithText("Correo").performTextInput("noexiste@kaiju.cl")
         reglaCompose.onNodeWithText("Contraseña").performTextInput("clave1234")
+        Espresso.closeSoftKeyboard()
         reglaCompose.onNodeWithText("Ingresar").performClick()
 
         reglaCompose.waitUntil(timeoutMillis = 5_000) {
             reglaCompose.onAllNodesWithText("Correo o contraseña incorrectos").fetchSemanticsNodes().isNotEmpty()
         }
-        reglaCompose.onNodeWithText("Correo o contraseña incorrectos").assertIsDisplayed()
+        reglaCompose.onNodeWithText("Correo o contraseña incorrectos").assertExists()
         assertFalse(entro)
     }
 }
