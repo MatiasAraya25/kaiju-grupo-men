@@ -1,8 +1,15 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+}
+
+val propiedadesLocales = Properties().apply {
+    val archivo = rootProject.file("local.properties")
+    if (archivo.exists()) archivo.inputStream().use { load(it) }
 }
 
 android {
@@ -23,9 +30,9 @@ android {
     signingConfigs {
         create("release") {
             storeFile = file("kaiju.jks")
-            storePassword = "kaiju2026"
-            keyAlias = "kaiju"
-            keyPassword = "kaiju2026"
+            storePassword = propiedadesLocales.getProperty("kaiju.storePassword")
+            keyAlias = propiedadesLocales.getProperty("kaiju.keyAlias", "kaiju")
+            keyPassword = propiedadesLocales.getProperty("kaiju.keyPassword")
         }
     }
     buildTypes {
