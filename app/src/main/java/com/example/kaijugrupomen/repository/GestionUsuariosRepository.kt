@@ -10,8 +10,9 @@ import retrofit2.HttpException
 
 class GestionUsuariosRepository(private val api: BackendApi) {
 
+    // El backend hace baja lógica: el usuario eliminado sigue llegando con activo = false.
     suspend fun listar(): List<Usuario> =
-        api.listarUsuarios().mapNotNull { it.aUsuario() }
+        api.listarUsuarios().filter { it.activo }.mapNotNull { it.aUsuario() }
 
     suspend fun crear(
         nombre: String,
