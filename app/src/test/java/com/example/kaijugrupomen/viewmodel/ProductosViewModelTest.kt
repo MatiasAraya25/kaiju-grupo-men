@@ -89,8 +89,6 @@ class ProductosViewModelTest {
         viewModel.actualizarDetalle("Edición de prueba")
     }
 
-    // 1. Validar formulario vacío
-
     @Test
     fun formularioVacio_muestraErroresEnTodosLosCamposObligatorios() {
         assertFalse(viewModel.validarFormulario())
@@ -103,8 +101,6 @@ class ProductosViewModelTest {
         assertNotNull(errores.errorPrecio)
         assertNotNull(errores.errorStockMinimo)
     }
-
-    // 2. Código duplicado
 
     @Test
     fun codigoDuplicado_noPermiteGuardar() {
@@ -122,8 +118,6 @@ class ProductosViewModelTest {
         }
     }
 
-    // 3. Precio igual a cero
-
     @Test
     fun precioCero_noPermiteGuardar() {
         completarFormulario(precio = "0")
@@ -140,8 +134,6 @@ class ProductosViewModelTest {
         }
     }
 
-    // 4. Stock mínimo negativo
-
     @Test
     fun stockMinimoNegativo_noPermiteGuardar() {
         completarFormulario(stockMinimo = "-1")
@@ -157,8 +149,6 @@ class ProductosViewModelTest {
             repositorio.agregarProducto(any())
         }
     }
-
-    // 5. Guardar producto nuevo
 
     @Test
     fun productoValido_seAgregaAlRepositorioYSeLimpiaFormulario() {
@@ -183,8 +173,6 @@ class ProductosViewModelTest {
         )
     }
 
-    // 6. Preparar edición
-
     @Test
     fun prepararEdicion_cargaLosDatosDelProducto() {
         viewModel.prepararEdicion(producto)
@@ -196,8 +184,6 @@ class ProductosViewModelTest {
         assertEquals("15990", estado.precio)
         assertTrue(estado.modoEdicion)
     }
-
-    // 7. Editar producto conservando stock
 
     @Test
     fun editarProducto_conservaStockYActualizaDatos() {
@@ -220,8 +206,6 @@ class ProductosViewModelTest {
         }
     }
 
-    // 8. Limpiar formulario
-
     @Test
     fun limpiarFormulario_restableceLosCampos() {
         completarFormulario()
@@ -243,8 +227,6 @@ class ProductosViewModelTest {
         )
     }
 
-    // 9. Buscar productos por nombre y código
-
     @Test
     fun filtrarProductos_buscaPorNombreOCodigo() {
         val porNombre = viewModel.filtrarProductos(
@@ -263,8 +245,6 @@ class ProductosViewModelTest {
         assertEquals(listOf(otroProducto), porCodigo)
     }
 
-    // 10. Filtrar por categoría y combinar filtros
-
     @Test
     fun filtrarProductos_filtraPorCategoriaYCombinaTextoCategoria() {
         val porCategoria = viewModel.filtrarProductos(
@@ -282,8 +262,6 @@ class ProductosViewModelTest {
         assertEquals(listOf(otroProducto), porCategoria)
         assertEquals(listOf(producto), combinado)
     }
-
-    // 11. Comprobar alertas de stock
 
     @Test
     fun enAlerta_comparaStockConMinimoIncluyendoIgualdad() {
@@ -306,8 +284,6 @@ class ProductosViewModelTest {
         assertTrue(viewModel.enAlerta(igual))
         assertFalse(viewModel.enAlerta(sobre))
     }
-
-    // 12. Consultar historial por producto
 
     @Test
     fun historialDe_filtraSoloLosMovimientosDelProducto() {
@@ -333,8 +309,6 @@ class ProductosViewModelTest {
         assertEquals(listOf(movimiento1), resultado)
     }
 
-    // 13. Texto de reposición con productos en alerta
-
     @Test
     fun textoReposicion_muestraProductosEnAlerta() {
         val texto = viewModel.textoReposicion(
@@ -345,8 +319,6 @@ class ProductosViewModelTest {
         assertTrue(texto.contains("Polera Samurái"))
         assertFalse(texto.contains("K-002"))
     }
-
-    // 14. Texto de reposición sin alertas
 
     @Test
     fun textoReposicion_sinAlertasMuestraMensajeVacio() {

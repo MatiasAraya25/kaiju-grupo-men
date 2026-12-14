@@ -95,7 +95,6 @@ class PokemonRepositoryTest {
         assertTrue(error is HttpException)
         assertEquals(404, (error as HttpException).code())
 
-        // El error no se guardó: la segunda consulta vuelve a la API y ahora sí funciona
         val resultado = repositorio.buscar("mew")
         assertEquals(mew, resultado)
         coVerify(exactly = 2) { api.obtenerPokemon("mew") }

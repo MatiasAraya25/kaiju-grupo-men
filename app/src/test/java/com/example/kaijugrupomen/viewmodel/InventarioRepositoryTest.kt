@@ -52,8 +52,6 @@ class InventarioRepositoryTest {
         )
     }
 
-    // 1. Comprobar que el repositorio expone los productos del DAO.
-
     @Test
     fun productosExponeElFlowDelDao() = runTest {
         every {
@@ -70,8 +68,6 @@ class InventarioRepositoryTest {
             repo.productos.first()
         )
     }
-
-    // 2. Comprobar que el repositorio expone los movimientos del DAO.
 
     @Test
     fun movimientosExponeElFlowDelDao() = runTest {
@@ -100,8 +96,6 @@ class InventarioRepositoryTest {
         )
     }
 
-    // 3. Si la base de datos está vacía, cargar todos los datos iniciales.
-
     @Test
     fun cargarDatosIniciales_conBaseVaciaInsertaProductosYMovimientosIniciales() =
         runTest {
@@ -124,8 +118,6 @@ class InventarioRepositoryTest {
                 productoDao.insertarFaltantes(any())
             }
         }
-
-    // 4. Si existen productos, insertar solamente los faltantes.
 
     @Test
     fun cargarDatosIniciales_conProductosExistentesSoloInsertaFaltantes() =
@@ -150,8 +142,6 @@ class InventarioRepositoryTest {
             }
         }
 
-    // 5. Comprobar que agregarProducto utiliza ProductoDao.
-
     @Test
     fun agregarProducto_delegaEnProductoDao() = runTest {
 
@@ -162,8 +152,6 @@ class InventarioRepositoryTest {
         }
     }
 
-    // 6. Comprobar que actualizarProducto utiliza ProductoDao.
-
     @Test
     fun actualizarProducto_delegaEnProductoDao() = runTest {
 
@@ -173,9 +161,6 @@ class InventarioRepositoryTest {
             productoDao.actualizar(producto)
         }
     }
-
-    // 7. Comprobar que registrarMovimiento guarda el movimiento
-    // y después actualiza el stock del producto.
 
     @Test
     fun registrarMovimiento_guardaMovimientoYActualizaStock() = runTest {

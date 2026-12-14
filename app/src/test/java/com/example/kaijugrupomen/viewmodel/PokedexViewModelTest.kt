@@ -52,7 +52,6 @@ class PokedexViewModelTest {
         Dispatchers.resetMain()
     }
 
-    // El ViewModel busca "rayquaza" al crearse (init), por eso el repositorio se configura antes.
     private fun crearViewModel() = PokedexViewModel(repositorio)
 
     @Test
@@ -140,7 +139,6 @@ class PokedexViewModelTest {
         assertEquals("Escribe un nombre o número.", estado.error)
         assertNull(estado.pokemon)
         assertFalse(estado.cargando)
-        // Solo la búsqueda inicial; la vacía no llegó al repositorio
         coVerify(exactly = 1) { repositorio.buscar(any()) }
     }
 

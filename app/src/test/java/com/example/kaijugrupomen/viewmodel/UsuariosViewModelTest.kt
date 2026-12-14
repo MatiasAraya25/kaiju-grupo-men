@@ -51,8 +51,6 @@ class UsuariosViewModelTest {
         viewModel.actualizarRol(Rol.VENDEDOR)
     }
 
-    // ---------- Pruebas originales ----------
-
     @Test
     fun formularioInvalido_noLlamaAlBackend() {
         viewModel.nuevoUsuario()
@@ -78,8 +76,6 @@ class UsuariosViewModelTest {
         assertEquals(listOf(pedro), viewModel.usuarios.value)
         assertTrue(viewModel.guardado.value)
     }
-
-    // ---------- Validaciones por campo ----------
 
     @Test
     fun nombreVacio_muestraErrorObligatorio() {
@@ -205,8 +201,6 @@ class UsuariosViewModelTest {
         assertNull(estado.errorClave)
     }
 
-    // ---------- Formulario: nuevo y edición ----------
-
     @Test
     fun prepararEdicion_cargaLosDatosDelUsuarioSinClave() {
         viewModel.prepararEdicion(ana)
@@ -240,8 +234,6 @@ class UsuariosViewModelTest {
 
         assertEquals(Rol.ADMINISTRADOR, viewModel.formulario.value.rol)
     }
-
-    // ---------- Crear y editar ----------
 
     @Test
     fun crearUsuario_muestraMensajeDeCreado() {
@@ -305,8 +297,6 @@ class UsuariosViewModelTest {
         assertFalse(viewModel.guardado.value)
     }
 
-    // ---------- Listar y eliminar ----------
-
     @Test
     fun cargarUsuarios_cargaLaListaDelBackend() {
         coEvery { repositorio.listar() } returns listOf(pedro, ana)
@@ -329,8 +319,6 @@ class UsuariosViewModelTest {
         assertEquals("Usuario eliminado", viewModel.mensaje.value)
         assertFalse(viewModel.cargando.value)
     }
-
-    // ---------- Errores HTTP y sin conexión ----------
 
     @Test
     fun erroresHttp_muestranElMensajeSegunElCodigo() {
