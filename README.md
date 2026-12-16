@@ -147,6 +147,7 @@ La entrada usa `LaunchedEffect(url)`. Es correcto porque solo mueve la imagen, n
 | Falla `:app:kspDebugAndroidTestKotlin` al generar la APK (`concurrent-futures {strictly 1.1.0}`) | CameraX usa `concurrent-futures` 1.1.0 y los tests (espresso 3.7.0) piden 1.2.0. Los tests deben usar las mismas versiones que la app | Declarar `androidx.concurrent:concurrent-futures:1.2.0` en la app |
 
 ### Captura
+<img width="263" height="573" alt="image" src="https://github.com/user-attachments/assets/f3eeb301-609e-4f9f-b0dc-aa2124ab0d05" />
 
 <!-- Cuando exista la captura, guardarla como docs/easter_egg.png y quitar los comentarios de la línea siguiente. -->
 <!-- ![Pokédex secreta](docs/easter_egg.png) -->
