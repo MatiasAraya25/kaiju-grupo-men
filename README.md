@@ -1,21 +1,74 @@
-# Kaiju · Inventario (DSY1105 – Parcial 2)
+# Kaiju · Inventario (DSY1105 – Examen transversal)
 
 App Android en Kotlin + Jetpack Compose (MVVM + Repository + Room) para el control de inventario de Kaiju. Datos 100% ficticios.
 
 **Integrantes:** Matías Araya · Esteban Acuña · Natanael Valenzuela
 **Trello:** https://trello.com/b/TFru9VV7/desarrollomobile
+**Backend:** https://github.com/Rvslam025/backend
 
-## Usuarios de prueba
+## Funcionalidades
+
+- **Inicio de sesión** con correo y contraseña contra el backend (JWT). El menú y las acciones cambian según el rol.
+- **Catálogo** de productos con búsqueda y filtro por categoría, y **detalle** del producto con su historial de movimientos.
+- **Registro y edición de productos** (solo administrador).
+- **Movimientos de inventario:** entrada, salida por venta, salida por consumo y ajuste. Cada uno guarda cantidad, motivo, fecha y responsable. Una salida no puede dejar el stock bajo cero.
+- **Alertas de stock bajo** cuando el stock es igual o menor al mínimo, con notificación del sistema.
+- **Escáner de códigos QR y de barras** con la cámara (CameraX y ML Kit) para buscar un producto por su código, con permiso de cámara en tiempo de ejecución.
+- **Gestión de usuarios** (solo administrador): listar, crear, editar y eliminar.
+- **Pokédex secreta** (easter egg con PokéAPI), descrita al final de este documento.
+
+## Usuarios de prueba y permisos
 
 | Usuario | Rol | Puede |
 |---|---|---|
-| Matias | ADMINISTRADOR | Crear/editar productos, registrar ENTRADA y AJUSTE, ver Alertas |
+| Matias | ADMINISTRADOR | Crear/editar productos, gestionar usuarios, registrar ENTRADA y AJUSTE, ver Alertas |
 | Esteban | VENDEDOR | Registrar SALIDA_VENTA y SALIDA_CONSUMO |
 | Natanael | ENCARGADO_INVENTARIO | Registrar los 4 tipos de movimiento, ver Alertas |
 
+Los correos y las contraseñas de estas cuentas se entregan al docente por el AVA. No se publican en el repositorio.
+
+## Backend
+
+El login y la gestión de usuarios usan un servidor propio (Spring Boot con JWT): **https://github.com/Rvslam025/backend**. La app lo consulta en `http://3.85.95.159:8081/` (auth-service), definido en `data/remote/BackendClient.kt`. El servidor debe estar encendido para iniciar sesión.
+
+| Método | Ruta | Uso en la app |
+|---|---|---|
+| POST | `api/auth/login` | Inicio de sesión; devuelve el usuario y el token |
+| GET | `api/usuarios` | Listar usuarios |
+| POST | `api/usuarios` | Crear usuario |
+| PUT | `api/usuarios/{id}` | Editar usuario |
+| DELETE | `api/usuarios/{id}` | Eliminar usuario |
+
+El token se envía en el encabezado `Authorization: Bearer ...`. El backend bloquea un correo por 15 minutos tras 5 intentos fallidos, y la app muestra "Demasiados intentos, espera un momento". Los productos y movimientos se guardan en el celular con Room.
+
+Para levantar el backend en otro entorno, seguir el README de ese repositorio (`docker compose up -d --build`) y cambiar la dirección en `BackendClient.kt`.
+
 ## Estructura
 
-`model/` · `repository/` (Room: DAO + Database + Repository) · `viewmodel/` · `navigation/` · `ui/screen`, `ui/components`, `ui/theme` · `data/` (modelo y cliente de la API, EA3)
+`model/` · `repository/` (Room: DAO + Database + Repository) · `viewmodel/` · `navigation/` · `ui/screen`, `ui/components`, `ui/theme` · `data/` (modelo y clientes de las APIs)
+
+## Cómo ejecutar
+
+1. Clonar el repositorio y abrirlo con Android Studio.
+2. Esperar a que Gradle sincronice. El proyecto usa `minSdk` 24.
+3. Ejecutar la app (botón Run) en un emulador o en un celular Android.
+4. Iniciar sesión con una de las cuentas de prueba. La app necesita internet para el login.
+
+Para probar la cámara es mejor un celular real. En Android 13 o superior, la app pide el permiso de notificaciones al abrirse.
+
+## Pruebas
+
+119 pruebas unitarias en `app/src/test/` (JUnit 4, MockK y `kotlinx-coroutines-test`), que cubren los ViewModels y los repositorios.
+
+- Ejecutarlas: `./gradlew testDebugUnitTest` (o clic derecho sobre `com.example.kaijugrupomen (test)` y **Run Tests**).
+- Resultado del 16 de diciembre de 2026: 119 aprobadas, 0 fallidas.
+- Cobertura de líneas del código lógico (`model`, `data`, `repository` sin las clases que Room genera, y `viewmodel`): **94,0 %** (482 de 513). Con todo el módulo, 26,7 %.
+- Medir la cobertura: **Run Tests with Coverage** en Android Studio.
+
+## Documentación
+
+- Informe de cobertura y pruebas: PENDIENTE-LINK
+- Video de demostración: PENDIENTE-LINK
 
 ## EA3 · Easter egg: Pokédex secreta (PokéAPI + Retrofit)
 
@@ -95,5 +148,5 @@ La entrada usa `LaunchedEffect(url)`. Es correcto porque solo mueve la imagen, n
 
 ### Captura
 
-<!-- Reemplazar por la captura real: guardarla en docs/easter_egg.png -->
-![Pokédex secreta](docs/easter_egg.png)
+<!-- Cuando exista la captura, guardarla como docs/easter_egg.png y quitar los comentarios de la línea siguiente. -->
+<!-- ![Pokédex secreta](docs/easter_egg.png) -->
